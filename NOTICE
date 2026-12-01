@@ -15,3 +15,4 @@ https://github.com/ChaoningZhang/MobileSAM
 Changes to vendored TinySAM and MobileSAM prompt encoders: ignored label -2
 embeddings are zeroed while retaining the token. Unused quality/scoring branches
 are removed. Data path resolution and public entry points are made portable.
+Checkpoint loading uses PyTorch's weights-only mode.

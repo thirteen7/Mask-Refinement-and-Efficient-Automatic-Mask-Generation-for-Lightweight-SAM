@@ -208,10 +208,10 @@ def prompt_details(state):
 def run_workspace(state, model, mode, grid, opacity):
     if state['image'] is None:
         raise gr.Error('Choose an image first.')
+    if mode!='Everything' and (not state.get('curated_trajectory') or state.get('curated_model')!=model.lower() or state.get('curated_mode')!=mode.lower()):
+        raise gr.Error('Select a curated point/box example first.')
     try:
         if mode!='Everything':
-            if not state.get('curated_trajectory') or state.get('curated_model')!=model.lower() or state.get('curated_mode')!=mode.lower():
-                raise gr.Error('Select a curated point/box example first.')
             state = dict(state)
             prompt = state['curated_trajectory'][0]
             pair = compute_prompt_comparison(state,model.lower(),prompt)
@@ -230,10 +230,8 @@ def run_workspace(state, model, mode, grid, opacity):
         LOG.info('paired result device=%s grid=%d retained=%d/%d dense_ms=%.3f fsd_ms=%.3f',pair['device'],int(grid),state['details']['native_points'],state['details']['total_points'],dense_ms,fsd_ms)
         return state
     except Exception as error:
-        LOG.exception('comparison failed')
-        if isinstance(error,gr.Error):
-            raise
-        raise gr.Error(str(error)[:300]) from error
+        LOG.warning('comparison failed (%s)', type(error).__name__)
+        raise gr.Error('The comparison failed. Try again.') from None
 
 
 def advance_workspace(state, model, mode, correction):
@@ -248,8 +246,8 @@ def advance_workspace(state, model, mode, correction):
     try:
         pair = compute_prompt_comparison(state,model.lower(),prompt,previous)
     except Exception as error:
-        LOG.exception('corrective comparison failed')
-        raise gr.Error(str(error)[:300]) from error
+        LOG.warning('corrective comparison failed (%s)', type(error).__name__)
+        raise gr.Error('The correction failed. Try again.') from None
     result = dict(state,prompt_comparison=pair,prompt_stage=correction,points=copy.deepcopy(prompt['points']),box=copy.deepcopy(prompt['box']))
     current = pair['stages'][-1]
     LOG.info('prompt correction example=%s model=%s stage=%d original_iou=%.3f refined_iou=%.3f',

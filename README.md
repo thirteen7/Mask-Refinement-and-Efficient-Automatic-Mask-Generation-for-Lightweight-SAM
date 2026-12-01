@@ -8,7 +8,7 @@ Use **TinySAM, MobileSAM, or SAM ViT-H**. Each complete checkpoint includes the 
 
 ## Installation
 
-Python 3.10 or later. Install a compatible PyTorch/torchvision build first. Training and dataset evaluation use CUDA; model loading and the interactive API also support CPU.
+Python 3.10 or later. Install a matching PyTorch 2.6+ and torchvision 0.21+ build, such as 2.6.0 / 0.21.0. Training and dataset evaluation use CUDA; model loading and the interactive API also support CPU.
 
 ```bash
 git clone https://github.com/thirteen7/Mask-Refinement-and-Efficient-Automatic-Mask-Generation-for-Lightweight-SAM.git
@@ -17,7 +17,7 @@ pip install -r requirements.txt
 pip install -e . --no-deps
 ```
 
-For experimental reproduction, use PyTorch 2.0.0 / torchvision 0.15.1 and keep the hardware, CUDA, and dependency versions fixed.
+The reported experiments used PyTorch 2.0.0 / torchvision 0.15.1. Use the installation above for the public release.
 
 ## Download models
 

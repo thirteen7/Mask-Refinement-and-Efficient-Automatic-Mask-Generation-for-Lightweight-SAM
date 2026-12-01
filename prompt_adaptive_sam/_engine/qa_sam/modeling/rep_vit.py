@@ -355,7 +355,7 @@ class RepViT(nn.Module):
         )
 
         if load_from is not None:
-            state_dict = torch.load(load_from, weights_only=False)['model']
+            state_dict = torch.load(load_from, weights_only=True)['model']
             new_state_dict = dict()
             use_new_dict = False
             for key in state_dict:

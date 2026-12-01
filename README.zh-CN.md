@@ -8,7 +8,7 @@
 
 ## 1. 安装
 
-Python 3.10+。先安装匹配的 PyTorch/torchvision；训练和数据集评估需要 CUDA，模型加载及交互 API 支持 CPU。
+Python 3.10+。先安装匹配的 PyTorch 2.6+ 和 torchvision 0.21+，例如 2.6.0 / 0.21.0。训练和数据集评估需要 CUDA，模型加载及交互 API 支持 CPU。
 
 ```bash
 git clone https://github.com/thirteen7/Mask-Refinement-and-Efficient-Automatic-Mask-Generation-for-Lightweight-SAM.git
@@ -17,7 +17,7 @@ pip install -r requirements.txt
 pip install -e . --no-deps
 ```
 
-复现实验时使用 PyTorch 2.0.0 / torchvision 0.15.1，并固定 CUDA、硬件与依赖版本。
+论文实验使用 PyTorch 2.0.0 / torchvision 0.15.1；公开版本按上述依赖安装。
 
 ## 2. 下载一份模型
 

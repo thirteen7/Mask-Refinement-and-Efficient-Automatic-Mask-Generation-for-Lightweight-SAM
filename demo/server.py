@@ -20,7 +20,8 @@ sys.path.insert(0, str(ROOT))
 import numpy as np
 from PIL import Image, UnidentifiedImageError
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 import torch
@@ -72,6 +73,10 @@ def create_app(device='cpu', weights=None):
     index = json.loads((ROOT / 'models.json').read_text(encoding='utf-8'))
     app = FastAPI(title='Mask Refinement and Efficient Automatic Mask Generation for Lightweight SAM', docs_url=None, redoc_url=None)
     torch.set_num_threads(2)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(_request, _error):
+        return JSONResponse(status_code=422, content={'detail': 'Invalid request body.'})
 
     def get_session(session_id):
         now = time.monotonic()

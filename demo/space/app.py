@@ -7,8 +7,9 @@ import logging
 
 LOCAL_PROJECT = Path(__file__).resolve().parent.parent.parent
 local_checkout = (LOCAL_PROJECT/'demo/gradio_app.py').is_file()
+local_run = local_checkout and not os.environ.get('SPACE_ID')
 PROJECT = Path(os.environ.get('SAM_DEMO_PROJECT',str(LOCAL_PROJECT) if local_checkout else '/tmp/rethinking-lightweight-sam-paired-v10'))
-if local_checkout and not os.environ.get('SPACE_ID'):
+if local_run:
     os.environ.setdefault('SAM_DEMO_LOCAL','1')
 if not (PROJECT/'demo/gradio_app.py').is_file():
     subprocess.run(['git','clone','--depth','1',
@@ -19,4 +20,4 @@ from demo.gradio_app import build_demo
 logging.basicConfig(level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s')
 demo = build_demo(PROJECT)
 if __name__=='__main__':
-    demo.launch(server_name='0.0.0.0',server_port=int(os.environ.get('PORT','7860')),show_error=True,ssr_mode=False)
+    demo.launch(server_name='127.0.0.1' if local_run else '0.0.0.0',server_port=int(os.environ.get('PORT','7860')),show_error=False,ssr_mode=False)
